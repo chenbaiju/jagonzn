@@ -1,0 +1,26 @@
+{
+  "layoutVersion": 2,
+  "board": "JG-M01 NET V0.4 AT32F415CBT7",
+  "status": "development-proposal-requires-complete-package-review-before-flash",
+  "originalLayoutCompatible": false,
+  "flashStart": 134217728,
+  "flashBytes": 131072,
+  "pageBytes": 1024,
+  "regions": [
+    {"name":"bootloader-and-pinned-shared-ABI","offset":0,"bytes":8192},
+    {"name":"application","offset":8192,"bytes":65536},
+    {"name":"compressed-upgrade-cache","offset":73728,"bytes":51200},
+    {"name":"upgrade-metadata-a","offset":124928,"bytes":1024},
+    {"name":"upgrade-metadata-b","offset":125952,"bytes":1024},
+    {"name":"outbox-a","offset":126976,"bytes":1024},
+    {"name":"outbox-b","offset":128000,"bytes":1024},
+    {"name":"command-journal-a","offset":129024,"bytes":1024},
+    {"name":"command-journal-b","offset":130048,"bytes":1024}
+  ],
+  "upgradeCodec": "raw-DEFLATE-window-8192",
+  "sourceAuthorization": "required separately from SHA256 integrity",
+  "configurationRecovery": "explicit PC-assisted F6-A with fresh UTC and entropy",
+  "migration": "export original 128KB and original records/configuration before any overwrite; retain original restore package",
+  "hardwareQualified": false,
+  "flashExecuted": false
+}

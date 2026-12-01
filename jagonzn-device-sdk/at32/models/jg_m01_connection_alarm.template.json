@@ -1,0 +1,15 @@
+{
+  "name": "JG-M01平台连接中断",
+  "alarmType": "DeviceOffline",
+  "deviceId": null,
+  "propertyKey": "platformConnectionOnline",
+  "triggerOperator": "EQ",
+  "triggerThreshold": 0,
+  "triggerDurationSeconds": 0,
+  "clearOperator": "EQ",
+  "clearThreshold": 1,
+  "clearDurationSeconds": 0,
+  "severity": "MAJOR",
+  "enabled": false,
+  "version": 0
+}

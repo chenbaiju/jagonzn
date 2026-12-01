@@ -1,0 +1,139 @@
+{
+  "commands": [
+    {
+      "commandKey": "readDoorState",
+      "name": "读取门磁状态",
+      "description": "读取当前消抖且未过期的门磁；未知时FAILED/STATE_UNAVAILABLE。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{\"doorOpen\":{\"type\":\"boolean\"}},\"required\":[\"doorOpen\"],\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 0
+    },
+    {
+      "commandKey": "openLock",
+      "name": "远程开锁",
+      "description": "新开发固件专用：先持久去重再发送UART02。ACK表示已接收；只有新Path1开锁发生形成SUCCESS及独立unlockRecord。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{\"unlockCount\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":4294967295}},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 1
+    },
+    {
+      "commandKey": "closeLock",
+      "name": "关锁",
+      "description": "UART02关锁字节0。缺少可靠锁舌反馈时保持ACK，由平台超时；门关闭不等于锁舌已锁闭。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 2
+    },
+    {
+      "commandKey": "readRelockDelay",
+      "name": "读取回锁时间",
+      "description": "UART09查询；只在收到专用查询回复后返回实际秒数。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{\"seconds\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":255}},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 3
+    },
+    {
+      "commandKey": "setRelockDelay",
+      "name": "设置回锁时间",
+      "description": "UART09设置；平台负责业务范围规则，固件按UART单字节编码并等待实际读回，不以ACK代替完成。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"seconds\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":255}},\"required\":[\"seconds\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 4
+    },
+    {
+      "commandKey": "cancelLockAlarm",
+      "name": "取消锁控板报警",
+      "description": "UART0A参数02；不自动清除平台告警实例，不将通用ACK作为解除证据。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 5
+    },
+    {
+      "commandKey": "setBuzzer",
+      "name": "设置蜂鸣器",
+      "description": "UART04；固件不维护操作允许名单，operation按UART单字节编码，执行结果如实回传。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"operation\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":255}},\"required\":[\"operation\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 6
+    },
+    {
+      "commandKey": "playVoice",
+      "name": "播放语音",
+      "description": "UART07；固件不维护语音编号允许名单，voiceId按UART单字节编码，未知编号的控制器结果如实回传。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"voiceId\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":255}},\"required\":[\"voiceId\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 7
+    },
+    {
+      "commandKey": "registerPasswordUser",
+      "name": "登记密码用户",
+      "description": "仅接受本机辅助工具产生的AES-GCM密文，绑定当前项目、设备和客户端requestId（独立于后台commandId）；禁止填入明文密码。用户编号0～254，日期/周时段由固件解密后校验。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"},\"sealed\":{\"type\":\"string\",\"pattern\":\"^[0-9a-fA-F]{100}$\"}},\"required\":[\"requestId\",\"sealed\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 8
+    },
+    {
+      "commandKey": "registerCardUser",
+      "name": "登记卡用户",
+      "description": "仅接受绑定项目、设备和客户端requestId（独立于后台commandId）的AES-GCM密文；卡号原线序4字节，不向普通命令输入卡号。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"requestId\":{\"type\":\"string\",\"pattern\":\"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$\"},\"sealed\":{\"type\":\"string\",\"pattern\":\"^[0-9a-fA-F]{100}$\"}},\"required\":[\"requestId\",\"sealed\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 9
+    },
+    {
+      "commandKey": "removePasswordUser",
+      "name": "删除密码用户",
+      "description": "UART12密码类型1及显式编号；没有动作终态反馈时保持ACK。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"userId\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":254}},\"required\":[\"userId\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 10
+    },
+    {
+      "commandKey": "removeCardUser",
+      "name": "删除卡用户",
+      "description": "UART12卡类型2及显式编号；已实现命令默认执行，控制器应答与物理结果分别记录。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{\"userId\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":254}},\"required\":[\"userId\"],\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 11
+    },
+    {
+      "commandKey": "setLockTime",
+      "name": "锁控板授时",
+      "description": "使用可信UTC的commandId时间及显式锁控时区偏移形成UART03六字节；相同ID保持原计划，无可信时间不执行。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 12
+    },
+    {
+      "commandKey": "readFirmwareVersion",
+      "name": "读取固件版本",
+      "description": "网络固件版本和3秒内锁控心跳原始版本字节；不拿编译日期或旧缓存替代当前来源。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{\"networkVersion\":{\"type\":\"string\"},\"controllerVersion\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":255}},\"required\":[\"networkVersion\",\"controllerVersion\"],\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 13
+    },
+    {
+      "commandKey": "restoreFactory",
+      "name": "锁控板恢复出厂",
+      "description": "UART08参数1，可能删除锁控板权限。保留网口设备身份及去重/未入库记录；通用ACK不能证明恢复完成。",
+      "inputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "outputSchema": "{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}",
+      "timeoutSeconds": 10,
+      "sortOrder": 14
+    }
+  ]
+}

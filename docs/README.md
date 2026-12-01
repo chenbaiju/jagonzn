@@ -17,6 +17,7 @@
 | jagonzn-service | 复用 ThingsCloud 内核的独立 IoT 服务，负责多协议设备接入、数据处理、技术告警、命令和可靠转发 |
 | jagonzn-cloud | 后续定制化设备 SaaS，负责人员、场所、开锁权限与时段、业务审计和业务处置 |
 | jagonzn-console | 已完整复制上游界面，品牌及默认代理适配至 jagonzn-service，见[复用与同步方案](console-reuse-and-evolution.md)；历史静态页的[浏览器与网络复测](../jagonzn-console/docs/TEST_EXECUTION_20260929.md)通过，Console 三项网络前置失败已复测通过；新 Console 已完成真实 service 登录及16个主要页面读取；设备业务、cloud 与正式接收仍待验收 |
+| jagonzn-device-sdk | 独立设备端 SDK 与协议资料（含 `at32/` 77 份 `jagonzn_*.{h,c}` 源码及 `jt808/` 资料），索引见[设备 SDK 文档索引](../jagonzn-device-sdk/docs/README.md) |
 
 TCP 智能锁是既有业务场景，首台验证设备已确定为ZN-DM08-Ⅴ(A)国密版，固件和实机互通待验；service 的目标范围包含原方案中的完整后端能力，不能理解为只做 TCP 代理。service 的独立运行目标不依赖 ThingsCloud 应用或 cloud 的部署，但依赖实际启用能力所需的中间件。
 
@@ -41,7 +42,7 @@ TCP 智能锁是既有业务场景，首台验证设备已确定为ZN-DM08-Ⅴ(A
 
 首次接手按“主架构 → service 架构 → 进度总览 → ADR 索引 → 本轮审计 → 协议调研与候选建议”阅读；文档维护遵守仓库[文档维护指南](../../.private/thingslink-docs/docs/DOCUMENTATION_GUIDE.md)。当前阶段只有进度总览一处记账，架构中的历史工作包编号不另行决定执行顺序。
 
-项目入口：[service README](../jagonzn-service/README.md)、[独立本机部署](../deploy/README.md)、[cloud README](../jagonzn-cloud/README.md)。
+项目入口：[service README](../jagonzn-service/README.md)、[独立本机部署](../deploy/README.md)、[cloud README](../jagonzn-cloud/README.md)、[设备 SDK 文档索引](../jagonzn-device-sdk/docs/README.md)。
 
 ## 状态约定
 
