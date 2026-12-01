@@ -15,7 +15,7 @@ last_updated: 2026-12-01
 
 > **适用对象**：嵌入式固件开发工程师。
 > **角色与分工**：平台侧的设备类型创建、物模型定义、不可变版本发布、设备账号签发及告警规则配置均由平台软件侧负责（平台侧建模与联调测试操作另见 [平台侧设备建模与测试联调指南](AT32_PLATFORM_MODEL_AND_QA_GUIDE.md)）。本文站在安智云（`jagonzn-service`）平台侧，明确告知设备端固件**如何通过 MQTT + TLS 接入平台、如何定义并编解码属性/事件/告警信号/指令，以及如何复用或移植现有 AT32（JG-M01）C SDK 源码**。
-> **详细附录**：全部 77 个源码文件逐文件职责表、5 个事件与 15 个命令的完整 JSON 报文样例及单文件外发自包含 JSON 模板见 [AT32 SDK 详细参考附录](AT32_EMBEDDED_SDK_REFERENCE_APPENDIX.md)。
+> **详细附录**：全部 77 个源码文件逐文件职责表、5 个事件与 15 个命令的完整 JSON 报文样例及单文件外发自包含 JSON 模板见 [AT32 SDK 详细参考附录](AT32_EMBEDDED_SDK_REFERENCE_APPENDIX.md)；Windows 下完整编译与 J-Link/Keil 烧录步骤见 [AT32 Windows 编译与烧录完整指南](AT32_WINDOWS_FLASHING_GUIDE.md)。
 >
 > **权威协议基线**：公共设备接入规范遵循安智云（`jagonzn-service`）设备接入指南（`DEVICE_INTEGRATION_GUIDE`）、事件历史合同（`DEVICE_EVENT_HISTORY`）、设备运行日志规范（`ADR0366`）与认证设备授时规范（`ADR0367`）。
 
